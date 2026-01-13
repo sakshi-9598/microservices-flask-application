@@ -1,0 +1,147 @@
+/* Footer Styling */
+.footer {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-top: 3px solid #0d6efd;
+}
+
+.footer-brand h4 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.footer h5 {
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.footer h5::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(45deg, #0d6efd, #ffc107);
+  border-radius: 2px;
+}
+
+.footer ul li a {
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer ul li a:hover {
+  color: #fff !important;
+  transform: translateX(5px);
+  text-decoration: none !important;
+}
+
+.footer .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.footer .social-links a:hover {
+  background: #0d6efd;
+  transform: translateY(-3px);
+  color: white !important;
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
+  }
+  
+  .footer h5::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .footer ul {
+    display: inline-block;
+    text-align: left;
+  }
+}
+
+/* Footer Styling */
+.footer {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-top: 3px solid #0d6efd;
+}
+
+.footer-brand h4 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.footer h5 {
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.footer h5::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(45deg, #0d6efd, #ffc107);
+  border-radius: 2px;
+}
+
+.footer ul li a {
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer ul li a:hover {
+  color: #fff !important;
+  transform: translateX(5px);
+  text-decoration: none !important;
+}
+
+.footer .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.footer .social-links a:hover {
+  background: #0d6efd;
+  transform: translateY(-3px);
+  color: white !important;
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
+  }
+
+  .footer h5::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer ul {
+    display: inline-block;
+    text-align: left;
+  }
+}

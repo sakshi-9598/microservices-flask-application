@@ -1,0 +1,117 @@
+version: "3.8"
+
+services:
+  # ---------- MYSQL --------------------
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+    networks:
+      - micro-net 
+    restart: always
+
+  # ----------- REDIS -------------------
+  redis:
+    image: redis:7
+    container_name: redis
+    volumes:
+      -  redis-data:/data
+    networks:
+      - micro-net
+    restart: always
+      
+  # ------------- FRONTEND -------------------
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend-service
+    ports:
+      - "83:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - micro-net
+    restart: unless-stopped
+
+  # ------------API GATEWAY ------------------
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: api-gateway
+    env_file:
+      - api-gateway/.env.docker
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mysql
+      - redis
+      - auth-service
+      - product-service
+      - order-service
+    networks:
+      - micro-net
+    restart: unless-stopped
+
+  # -----------------AUTH SERVICE -----------------
+  auth-service:
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    container_name: auth-service
+    env_file:
+      - auth-service/.env.docker
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - micro-net
+    restart: unless-stopped
+
+  # -------------PRODUCT SERVICE -----------------
+  product-service:
+    build:
+      context: .
+      dockerfile: product-service/Dockerfile
+    container_name: product-service
+    env_file:
+      - product-service/.env.docker
+    ports:
+      - "5002:5002"
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - micro-net
+    restart: unless-stopped
+
+  # ------------ORDER SERVICE -----------------
+  order-service:
+    build:
+      context: .
+      dockerfile: order-service/Dockerfile
+    container_name: order-service
+    depends_on:
+      - mysql
+      - redis
+    env_file:
+      - order-service/.env.docker
+    networks:
+      - micro-net
+    restart: unless-stopped
+
+
+volumes:
+  mysql-data:
+  redis-data:
+
+networks:
+  micro-net:
+    driver: bridge
+
+
+

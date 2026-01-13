@@ -1,0 +1,130 @@
+┌─────────────────────────────────────────────────────────────┐
+│                    PRESENTATION TIER                        │
+│                    (Frontend/API Gateway)                   │
+└──────────────────────────────┬──────────────────────────────┘
+                               │ HTTP/HTTPS
+┌──────────────────────────────▼───────────────────────────────┐
+│                    APPLICATION TIER                          │
+│         (Microservices: Auth, Products, Orders)              │
+└──────────────┬───────────────┬────────────────┬──────────────┘
+               │               │                │
+        ┌──────▼─────┐   ┌─────▼──────┐  ┌──────▼──────┐
+        │   Redis    │   │   MySQL    │  │    MySQL    │
+        │  (Cache)   │   │ (Products) │  │   (Orders)  │
+        └────────────┘   └────────────┘  └─────────────┘
+              │               │                │
+              └───────────────┼────────────────┘
+                              ▼
+                    INFRASTRUCTURE TIER
+                    (Docker, K8s, Network)
+=====================================================================================
+Project Structure:
+
+app3-microservices/
+├── api-gateway/          # Presentation Tier
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── auth-service/         # Application Tier - Service 1
+│   ├── app.py
+│   ├── models.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── product-service/      # Application Tier - Service 2
+│   ├── app.py
+│   ├── models.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── order-service/        # Application Tier - Service 3
+│   ├── app.py
+│   ├── models.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── shared/               # Shared utilities
+│   ├── __init__.py
+│   ├── config.py
+│   ├── database.py
+│   └── utils.py
+├── docker-compose.yml    # Orchestration
+├── kubernetes/           # K8s manifests (for later)
+│   ├── deployment.yaml
+│   └── service.yaml
+└── .env.example          # Environment variables
+
+=================================================================================================
+Browser (User)
+   |
+   ▼
+Frontend (HTML / React / JS)
+   |
+   ▼
+API Gateway (Single Entry Point)
+   |
+   ▼
+Microservices (Auth | Product | Order)
+   |
+   ▼
+Databases + Redis
+
+---->
+app3-microservices/
+├── frontend/                    # New frontend directory
+│   ├── public/
+│   │   ├── index.html
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── images/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   └── package.json
+├── api-gateway/
+├── auth-service/
+├── product-service/
+├── order-service/
+└── shared/
+
+=================================================================================
+
+Browser → Frontend (3000) → API Gateway (5000) → Auth Service (5001) → Database
+     ↑                                     ↓
+     └────── Success Response ←────────────┘
+
+=======================================================================================
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+│   Browser   │────▶│   Frontend   │────▶│ API Gateway │
+│  (React)    │◀────│  (React App) │◀────│   (Flask)   │
+└─────────────┘     └──────────────┘     └──────┬──────┘
+                                                 │ Routes to:
+                                      ┌──────────┼──────────┐
+                                      │          │          │
+                              ┌───────▼──┐ ┌────▼─────┐ ┌──▼──────┐
+                              │   Auth   │ │ Products │ │ Orders  │
+                              │ Service  │ │ Service  │ │ Service │
+                              │ (5001)   │ │ (5002)   │ │ (5003)  │
+                              └──────────┘ └──────────┘ └─────────┘
+=====================================================================================================
+
+Browser
+  ↓
+Frontend (React + Nginx)
+  ↓
+API Gateway
+  ↓
+------------------------------------------------
+| Auth Service | Product Service | Order Service |
+------------------------------------------------
+  ↓         ↓          ↓
+ MySQL     MySQL      MySQL
+   ↘       Redis       ↙
+=================================================
+
+auth-service ─┐
+product-service ─┼──► Redis
+order-service ─┘
+
+auth-service ─┐
+product-service ─┼──► MySQL
+order-service ─┘
+
